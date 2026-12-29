@@ -11,7 +11,7 @@
 <section><div id="wave" aria-hidden="true"></div><small>INTERVIEW STUDIO &nbsp; / &nbsp; β 0.4</small><h1 data-en="Choose your studio">संवाद स्टूडियो खोलें</h1><p data-en="Host a video interview with up to three guests. Record on your own device, free of charge.">एक साथ अधिकतम तीन मेहमानों का वीडियो इंटरव्यू करें। रिकॉर्डिंग अपने डिवाइस पर मुफ़्त सहेजें।</p></section>
 <div class="grid">
 <article><svg viewBox="0 0 24 24"><path d="M3 17a9 9 0 0 1 18 0ZM7 9 4 4m13 5 3-5"/><path stroke-width="2.5" d="M8 13h.1m7.9 0h.1"/></svg>
-<h2>Android</h2><p data-en="Android 10 or later · 173 KB · Beta APK">Android 10 या नया · 173 KB · बीटा APK</p><a href="Samvaad-Studio-0.4.apk" download="Samvaad-Studio-0.4.apk"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span data-en="Download Android APK">APK डाउनलोड करें</span></a></article>
+<h2>Android</h2><p data-en="Android 10 or later · 177 KB · Beta APK">Android 10 या नया · 177 KB · बीटा APK</p><a href="Samvaad-Studio-0.4.apk" download="Samvaad-Studio-0.4.apk"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span data-en="Download Android APK">APK डाउनलोड करें</span></a></article>
 <article><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg>
 <h2>iPhone</h2><p data-en="Add the web app to your Home Screen using Safari.">Safari से वेब ऐप को होम स्क्रीन पर जोड़ें।</p><button id="ios" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-en="Install on iPhone">iPhone पर इंस्टॉल करें</span></button></article>
 <article><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
@@ -28,5 +28,9 @@ const $=id=>document.getElementById(id),dialog=document.querySelector("dialog");
 for(let i=0;i<75;i++){const bar=document.createElement("i");bar.style.height=(4+Math.abs(Math.sin(i*.136)**2*Math.cos(i*.84))*74)+"%";if(i>30&&i<38)bar.style.background="#ff704d";$("wave").append(bar)}
 $("ios").onclick=()=>dialog.showModal();$("close").onclick=()=>dialog.close();
 $("language").onclick=()=>{const en=document.documentElement.lang==="hi";document.documentElement.lang=en?"en":"hi";$("language").textContent=en?"हिन्दी":"English";$("notice").textContent="";document.querySelectorAll("[data-en]").forEach(n=>{n.dataset.hi??=n.textContent;n.textContent=en?n.dataset.en:n.dataset.hi})}
+// Respect the studio choice when available, otherwise use the browser locale.
+let preferred = navigator.language;
+try { preferred = localStorage.getItem("language") || preferred; } catch {}
+if (!/^hi(-|$)/i.test(preferred)) $("language").click();
 $("share").onclick=async()=>{const url=location.origin+location.pathname;try{await navigator.clipboard.writeText(url);$("notice").textContent=document.documentElement.lang==="hi"?"लिंक कॉपी हो गया।":"Link copied."}catch{prompt("Samvaad Studio",url)}}
 </script></body></html>

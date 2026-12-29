@@ -1,4 +1,4 @@
-const cache = "samvaad-v5";
+const cache = "samvaad-v6";
 self.oninstall = (e) =>
   e.waitUntil(
     caches
@@ -6,7 +6,7 @@ self.oninstall = (e) =>
       .then((c) =>
         c.addAll([
           "./",
-          "index.html",
+          "index.html", "guide.html",
           "app.js","media.js",
           "words.js",
           "peer.js",
