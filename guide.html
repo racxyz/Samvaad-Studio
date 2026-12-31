@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Samvaad Studio · Quick start / सहायता</title>
+<link rel="icon" href="icon-192.png"><meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="style.css">
 <style>
-body{max-width:44rem;margin:auto;padding:1.4rem;background:#f6f6ef;color:#103938;font:1.05rem/1.6 system-ui,sans-serif}
-nav,footer{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
-a{color:#005854;text-underline-offset:.2em}h1,h2{line-height:1.2}
-h1{font-size:clamp(2rem,8vw,3.6rem);letter-spacing:-.04em}
-li{margin:.7em 0}aside{border-left:.35rem solid #f76a42;padding:1rem;background:white}
-section,footer{margin-top:2rem;border-top:1px solid #b4cac0;padding-top:1rem}
+main{max-width:46rem;min-height:0;font-size:17px;line-height:1.65}main p{font-size:inherit}
+nav,footer{max-width:46rem;margin:auto;padding:18px;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+h1,section h2:first-child{font-size:clamp(28px,6vw,42px);line-height:1.22;font-weight:800;margin:0 0 18px}h2{margin:28px 0 8px}li{margin:.8em 0}
+aside{background:var(--mint);color:var(--mint-ink);padding:16px 20px;border-radius:16px}
+section{margin-top:44px;border-top:1px solid var(--rule);padding-top:34px}
+body:not(.athome) footer{display:flex}
 </style></head>
 <body>
 <nav><a href="./">← Samvaad Studio</a><a href="#hi" lang="hi">हिंदी में पढ़ें ↓</a></nav>
@@ -18,20 +20,25 @@ section,footer{margin-top:2rem;border-top:1px solid #b4cac0;padding-top:1rem}
 <aside>Get consent from everyone before recording. Anyone in a call can record it. Share the room code privately.</aside>
 <ol>
 <li>Choose a language. Try a solo recording first. Allow microphone and camera access, enter a name and check your preview.</li>
-<li>For an interview, start a room and send the code to your guests. Guests enter the code on the home screen. Admit only people you expect. The limit is four people including you.</li>
+<li>For an interview, start a room and send your guests the link or the code. The link opens Studio with the code filled in. Admit only people you expect. The limit is four people including you.</li>
 <li>Wait for guest audio and video. Choose the full call or your own feed, then start recording. Keep the screen awake. Stop recording before leaving.</li>
 <li>Open your recordings on the same device and browser. Play the beginning and end, check sound, then download a backup. Clearing site data can erase the local copy.</li>
 </ol>
+<h2>Updating</h2>
+<p>When a new version is ready, the home screen shows what changed and an Update now button. Your recordings stay. You can also open the information button and choose Check for updates. On Android the first update asks you to allow installs from Samvaad Studio. Never uninstall the Android app to update it: that deletes its recordings.</p>
 <h2>If a guest cannot connect</h2>
 <p>Check the code, permissions and connection. Try another trusted network. Calls use PeerJS Cloud and Google STUN. Participants may see each other's IP addresses. There is no TURN relay, so some networks cannot connect.</p>
 <section lang="hi" id="hi"><h2>पहली रिकॉर्डिंग कैसे करें</h2>
 <aside>पहले सभी की सहमति लें। कॉल में शामिल कोई भी व्यक्ति रिकॉर्डिंग कर सकता है। कोड निजी तौर पर भेजें।</aside>
 <ol>
 <li>भाषा चुनें। पहले अकेले छोटी रिकॉर्डिंग करके देखें। कैमरा और माइक की अनुमति दें, नाम भरें और प्रीव्यू जाँचें।</li>
-<li>नया इंटरव्यू शुरू करके मेहमानों को कोड भेजें। मेहमान होम स्क्रीन पर कोड डालें। केवल परिचित मेहमानों को प्रवेश दें। होस्ट समेत चार लोग जुड़ सकते हैं।</li>
+<li>नया इंटरव्यू शुरू करके मेहमानों को लिंक या कोड भेजें। लिंक खोलने पर कोड अपने आप भर जाता है। केवल परिचित मेहमानों को प्रवेश दें। होस्ट समेत चार लोग जुड़ सकते हैं।</li>
 <li>मेहमान की आवाज़ और तस्वीर आने पर पूरी कॉल या सिर्फ़ अपनी फ़ीड चुनें। रिकॉर्डिंग शुरू करें और स्क्रीन चालू रखें। कॉल छोड़ने से पहले रिकॉर्डिंग रोकें।</li>
 <li>उसी ब्राउज़र में “मेरी रिकॉर्डिंग” खोलें। शुरुआत और अंत की आवाज़ जाँचें और फ़ाइल डाउनलोड करें। साइट का डेटा मिटाने पर रिकॉर्डिंग मिट सकती है।</li>
 </ol>
+<h2>अपडेट कैसे करें</h2>
+<p>नया वर्ज़न आने पर होम स्क्रीन पर बदलावों की सूची और ‘अभी अपडेट करें’ बटन दिखेगा। आपकी रिकॉर्डिंग सुरक्षित रहेंगी। चाहें तो जानकारी वाले बटन से ‘अपडेट जाँचें’ दबाएँ। Android पर पहली बार संवाद स्टूडियो को इंस्टॉल की अनुमति देनी होगी। अपडेट के लिए Android ऐप को कभी हटाएँ नहीं, हटाने पर रिकॉर्डिंग मिट जाती हैं।</p>
+<h2>कनेक्शन न बने तो</h2>
 <p>कनेक्शन न बने तो कोड और अनुमतियाँ जाँचें। दूसरा भरोसेमंद नेटवर्क आज़माएँ। कॉल में PeerJS Cloud और Google STUN की मदद ली जाती है। आपका आईपी पता दूसरे प्रतिभागियों को दिख सकता है। TURN रिले उपलब्ध नहीं है।</p></section></main>
 <footer><a href="./">Open Studio · स्टूडियो खोलें</a><a href="./download/">Android &amp; iPhone</a></footer>
 </body></html>

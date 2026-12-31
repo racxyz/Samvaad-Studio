@@ -10,6 +10,6 @@ Start with the local setup in [README](README.md). Open a focused pull request a
 
 ## Test a change
 
-Run `node --test tests/studio.test.cjs` from the root with Node.js 20+. Follow [release checks](docs/checks.md). When cached assets change, update the service worker cache version and include new runtime files. Avoid changes that interrupt active calls or erase recordings.
+Run `node --test tests/studio.test.cjs` from the root with Node.js 20+. Follow [release checks](docs/checks.md). Every release needs a new version from `node scripts/release.mjs`, or installed copies will not see it. Add new runtime files to sw.js and android/build.sh. Avoid changes that interrupt active calls or erase recordings.
 
 For a bug report, include browser, device, language, recording mode, duration and reproducible steps. Use simulated media. Never attach real interviews, room codes, personal details, credentials or signing keys. See [SECURITY.md](SECURITY.md) for sensitive issues.

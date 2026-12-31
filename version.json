@@ -1,0 +1,25 @@
+{
+  "version": "0.5.0",
+  "date": "2026-12-31",
+  "notes": {
+    "hi": [
+      "नया रूप, डार्क मोड और बड़ी स्क्रीन के लिए नया लेआउट",
+      "नया वर्ज़न आने पर सूचना और एक टैप में अपडेट",
+      "लिंक भेजकर मेहमान बुलाएँ, कोड टाइप करने की ज़रूरत नहीं",
+      "1080p और 4K रिकॉर्डिंग की तस्वीर ज़्यादा साफ़"
+    ],
+    "en": [
+      "New look, dark mode and a layout for large screens",
+      "Update notices with a one-tap update",
+      "Invite guests with a link, no code to type",
+      "Sharper picture in 1080p and 4K recordings"
+    ]
+  },
+  "android": {
+    "version": "0.4",
+    "code": 4,
+    "url": "download/Samvaad-Studio-0.4.apk",
+    "sha256": "298855ea664ae77e0a6c811a1cab521fccac9de1c47d974a2eb702661b2d7c5d",
+    "size": 177295
+  }
+}

@@ -5,14 +5,15 @@
 [Open Studio](https://racxyz.github.io/Samvaad-Studio/) · [Android beta & iPhone setup](https://racxyz.github.io/Samvaad-Studio/download/) · [Quick start / हिंदी सहायता](https://racxyz.github.io/Samvaad-Studio/guide.html) · [Report a bug](https://github.com/racxyz/Samvaad-Studio/issues)
 
 <p>
-  <img src="docs/home.png" width="290" alt="English home screen with New interview, Join with code and Record solo">
-  <img src="docs/languages.png" width="230" alt="First launch showing the 23 language options">
+  <img src="docs/home.png" width="560" alt="Home screen with New interview, Join with code, Record solo and saved recordings">
+  <img src="docs/update.png" width="200" alt="Update offer listing what changed, in Hindi">
+  <img src="docs/languages.png" width="200" alt="Language choices in dark mode">
 </p>
 
 ## Record your first interview
 
 1. Open Studio over HTTPS. Select your language and try **Record solo**. Allow the microphone and camera, enter your name and make a short test. Check the downloaded audio and video.
-2. Choose **New interview**. Get everyone’s consent before recording. Send the code privately. Guests choose **Join with code** on the same site. Admit only the people you expect.
+2. Choose **New interview**. Get everyone’s consent before recording. Send the link or code privately. The link fills in the code. Admit only the people you expect.
 3. Wait for guest audio and video. Select the side-by-side call or your own feed. Start recording and keep Studio in the foreground.
 4. Stop recording before leaving. Open **My recordings** in the same browser, save the file and check both ends before deleting anything.
 
@@ -26,7 +27,7 @@
 | iPhone | Open the web app in Safari. Use Share → Add to Home Screen if desired. |
 | Android | Use the web app or the existing [0.4 beta APK](download/Samvaad-Studio-0.4.apk). Compare the file to [SHA256SUMS](download/SHA256SUMS) before installation. |
 
-The APK contains a snapshot of the app. Web updates do not update that package. The native Android wrapper source and signing material are not included in this repository.
+From version 0.5 the Android app checks this site for a newer APK and installs it from the Update now button. Version 0.4 and older cannot check, so those users install 0.5 once from the download page, over the old app. The wrapper source is in [android](android). The signing key is not in this repository.
 
 ## Languages
 
@@ -46,10 +47,14 @@ Use Git and Python 3. No package installation, API key or build is needed for th
 ~~~sh
 git clone https://github.com/racxyz/Samvaad-Studio.git
 cd Samvaad-Studio
-python -m http.server 8000 --bind 127.0.0.1
+python3 -m http.server 8000 --bind 127.0.0.1
 ~~~
 
 Visit [localhost](http://127.0.0.1:8000/). To deploy to another device, serve the static files over HTTPS, preserving relative paths. For GitHub Pages, publish the repository root from a branch. This site uses the root of gh-pages. Update the project links and developer contact for your own deployment. Hosting the files yourself still uses the external connection services described above.
+
+## Updates
+
+Installed copies look for a new version when they open, when they return to the foreground and every hour. The home screen then shows what changed with **Update now** and **Later**. A call, recording or export is never interrupted. See [releasing](docs/releasing.md) to publish a version.
 
 ## Development
 
