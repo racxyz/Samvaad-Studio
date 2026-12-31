@@ -13,19 +13,3 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node --test tests/studio.test.cjs
-  android:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 17 }
-      - name: Install Android 15 SDK
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" > /dev/null
-      - name: Build with a throwaway key
-        run: |
-          keytool -genkeypair -keystore /tmp/test.jks -storepass testtest -alias t -keyalg RSA -dname CN=Test
-          KEYSTORE=/tmp/test.jks KEYSTORE_PASSWORD=testtest KEY_ALIAS=t KEY_PASSWORD=testtest android/build.sh /tmp/test.apk
-          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | grep -v -- '-rc' | sort -V | tail -1)
-          "$tools/apksigner" verify --min-sdk-version 29 /tmp/test.apk
-          "$tools/aapt2" dump badging /tmp/test.apk | head -20
-          if android/check-signer.sh /tmp/test.apk; then echo "The key check let a wrong key through"; exit 1; fi

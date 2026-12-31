@@ -1,14 +1,15 @@
 <!doctype html><html lang="hi"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Samvaad Studio · Android, iPhone & Web</title>
-<meta name="description" content="वीडियो इंटरव्यू के लिए संवाद स्टूडियो। Android ऐप डाउनलोड करें, iPhone पर जोड़ें या ब्राउज़र में शुरू करें।">
-<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#e6f0eb" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a2423" media="(prefers-color-scheme: dark)"><link rel="icon" href="../icon.png">
+<meta name="description" content="वीडियो इंटरव्यू के लिए संवाद स्टूडियो। Android और iPhone पर इंस्टॉल करें या ब्राउज़र में शुरू करें।">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#e6f0eb" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a2423" media="(prefers-color-scheme: dark)"><link rel="icon" href="../icon.png"><link rel="manifest" href="../app.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <style>
 main{max-width:940px}
 .lead{margin:8px 0 34px;font-size:18px;max-width:36em}
 article{display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:center;border-top:1px solid var(--rule);padding:24px 0}
 article p{max-width:38em}article .btn{grid-row:1/3;grid-column:2}
+details p{margin:6px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:11px 18px;border-radius:12px;font:inherit;font-weight:700;text-decoration:none;border:0;min-width:210px}
 #wave{height:90px;margin:0 0 26px;color:var(--coral)}
 details{grid-column:1/-1}details li{margin:8px 0}
@@ -21,30 +22,43 @@ ol{padding-inline-start:22px}.actions{display:flex;gap:10px;margin-top:18px}.act
 <h1 data-en="Get Samvaad Studio">संवाद स्टूडियो पाएँ</h1>
 <p class="lead" data-en="Host a video interview with up to three guests and record it on your own device, free.">तीन मेहमानों तक का वीडियो इंटरव्यू करें और मुफ़्त में अपने डिवाइस पर रिकॉर्ड करें।</p>
 <div id="wave" class="wave" aria-hidden="true"></div>
-<article><h2>Android</h2>
-<p><span data-en="Android 10 or later. Beta version ">Android 10 या नया। बीटा वर्ज़न </span><span id="apkVersion">0.4</span>, <span id="apkSize">177 KB</span></p>
-<a id="apk" class="btn accent" href="Samvaad-Studio-0.4.apk" download data-en="Download for Android">Android ऐप डाउनलोड करें</a>
-<details><summary data-en="Updating from an older version">पुराने वर्ज़न से अपडेट कर रहे हैं?</summary><ul>
-<li data-en="Save important recordings first.">पहले ज़रूरी रिकॉर्डिंग सहेज लें।</li>
-<li data-en="Install the new APK over the old app. Do not uninstall the old app: that deletes its recordings.">नया APK पुराने ऐप के ऊपर ही इंस्टॉल करें। पुराना ऐप न हटाएँ, हटाने पर उसकी रिकॉर्डिंग मिट जाती हैं।</li>
-<li data-en="From version 0.5 the app tells you about new versions and updates itself when you tap Update now.">वर्ज़न 0.5 से ऐप खुद नया वर्ज़न बताएगा और ‘अभी अपडेट करें’ दबाने पर अपडेट हो जाएगा।</li></ul></details></article>
+<article id="android"><h2>Android</h2>
+<p data-en="Installs from Chrome in one tap. No APK, and new versions update inside the app.">Chrome से एक टैप में इंस्टॉल होता है। APK नहीं चाहिए और नया वर्ज़न ऐप के अंदर ही मिलता है।</p>
+<button id="install" class="btn accent" data-en="Install on Android">Android पर इंस्टॉल करें</button>
+<details id="move"><summary data-en="Do you have the old Android app (APK 0.4 or older)?">क्या आपके पास पुराना Android ऐप (APK 0.4 या उससे पुराना) है?</summary>
+<p data-en="The old app cannot be updated. It keeps working, so move over when you are ready.">पुराना ऐप अब अपडेट नहीं हो सकता। वह चलता रहेगा, इसलिए आराम से नए ऐप पर आएँ।</p><ol>
+<li data-en="Open the old app and press Save on every recording. The files go to Downloads on your phone.">पुराना ऐप खोलें और हर रिकॉर्डिंग पर ‘सहेजें’ दबाएँ। फ़ाइलें फ़ोन के Downloads में जाएँगी।</li>
+<li data-en="Open the files from Downloads and check the beginning and the end. Copy any private notes you need.">Downloads से फ़ाइलें चलाकर शुरुआत और अंत जाँचें। निजी नोट्स चाहिए तो कॉपी कर लें।</li>
+<li data-en="Install the new app with the button above. Old recordings do not appear in it. They stay in Downloads.">ऊपर के बटन से नया ऐप इंस्टॉल करें। पुरानी रिकॉर्डिंग इसमें नहीं दिखेंगी, वे Downloads में रहेंगी।</li>
+<li data-en="Only then remove the old app. Removing it deletes every recording you did not save.">इसके बाद ही पुराना ऐप हटाएँ। जो रिकॉर्डिंग सहेजी नहीं, वह ऐप हटाते ही मिट जाएगी।</li></ol></details></article>
 <article><h2>iPhone</h2><p data-en="Add the web app to your Home Screen from Safari. It updates with one tap.">Safari से वेब ऐप को होम स्क्रीन पर जोड़ें। अपडेट एक टैप में मिलेगा।</p>
 <button id="ios" class="btn dark" aria-haspopup="dialog" data-en="Install on iPhone">iPhone पर इंस्टॉल करें</button></article>
 <article><h2 data-en="Computer or any browser">कंप्यूटर या कोई भी ब्राउज़र</h2><p data-en="Start or join in your browser. Nothing to install.">ब्राउज़र में इंटरव्यू शुरू करें या जुड़ें। कुछ इंस्टॉल नहीं करना।</p>
 <a class="btn dark" href="../" data-en="Open Studio">स्टूडियो खोलें</a></article>
 <div class="footline"><p data-en="Get everyone’s consent before recording.">रिकॉर्डिंग से पहले सभी की सहमति लें।</p><button id="share" data-en="Copy page link">पेज का लिंक कॉपी करें</button></div><p id="notice" role="status"></p>
-<dialog aria-labelledby="caption"><h2 id="caption" data-en="Install on iPhone">iPhone पर इंस्टॉल करें</h2><ol>
+<dialog id="androidHelp" aria-labelledby="androidCaption"><h2 id="androidCaption" data-en="Install on Android">Android पर इंस्टॉल करें</h2><ol>
+<li data-en="Open Studio in Chrome. If you came from WhatsApp or another app, copy the link and open it in Chrome.">स्टूडियो को Chrome में खोलें। WhatsApp या किसी और ऐप से आए हैं तो लिंक कॉपी करके Chrome में खोलें।</li>
+<li data-en="Tap the ⋮ menu at the top right, then Add to Home screen or Install app.">ऊपर दाईं ओर ⋮ मेन्यू दबाएँ, फिर ‘होम स्क्रीन पर जोड़ें’ या ‘ऐप इंस्टॉल करें’ चुनें।</li>
+<li data-en="Tap Install. The app appears with your other apps.">‘इंस्टॉल करें’ दबाएँ। ऐप बाकी ऐप के साथ दिखेगा।</li></ol>
+<div class="actions"><button id="androidClose" data-en="Close">बंद करें</button><a href="../" class="btn dark" data-en="Open Studio">स्टूडियो खोलें</a></div></dialog>
+<dialog id="iosHelp" aria-labelledby="caption"><h2 id="caption" data-en="Install on iPhone">iPhone पर इंस्टॉल करें</h2><ol>
 <li data-en="Open this page in Safari. Tap Open Studio below.">यह पेज Safari में खोलें और नीचे ‘स्टूडियो खोलें’ दबाएँ।</li>
 <li data-en="On the studio screen, tap Share in Safari, then Add to Home Screen.">स्टूडियो की स्क्रीन पर Safari के Share मेन्यू में Add to Home Screen चुनें।</li>
 <li data-en="If shown, turn on Open as Web App. Tap Add.">अगर Open as Web App दिखे, तो उसे चालू करें। फिर Add दबाएँ।</li></ol>
 <div class="actions"><button id="close" data-en="Close">बंद करें</button><a href="../" class="btn dark" data-en="Open Studio">स्टूडियो खोलें</a></div></dialog>
 </main><script>
-const $=id=>document.getElementById(id),dialog=document.querySelector("dialog");
+const $=id=>document.getElementById(id),dialog=$("iosHelp");
 for(let i=0;i<60;i++){const bar=document.createElement("b");bar.style.height=10+Math.sin(i*.12+.3)**2*(.35+.65*Math.abs(Math.cos(i*1.7)))*90+"%";bar.style.animationDelay=-((i*7)%26)/10+"s";$("wave").append(bar)}
+let installer=null;
+const say=(hi,en)=>{$("notice").textContent=document.documentElement.lang==="hi"?hi:en};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installer=e});
+addEventListener("appinstalled",()=>say("ऐप इंस्टॉल हो गया। इसे होम स्क्रीन या ऐप सूची से खोलें।","Installed. Open it from your Home Screen or app list."));
+// Chrome shows its own install window. Other browsers need the menu, so explain it.
+$("install").onclick=()=>{if(!installer)return $("androidHelp").showModal();installer.prompt();installer=null};
+$("androidClose").onclick=()=>$("androidHelp").close();
+if(location.hash==="#move")$("move").open=true;
 $("ios").onclick=()=>dialog.showModal();$("close").onclick=()=>dialog.close();
 $("language").onclick=()=>{const en=document.documentElement.lang==="hi";document.documentElement.lang=en?"en":"hi";$("language").textContent=en?"हिन्दी":"English";$("notice").textContent="";document.querySelectorAll("[data-en]").forEach(n=>{n.dataset.hi??=n.textContent;n.textContent=en?n.dataset.en:n.dataset.hi})}
-// The published version file names the current APK. The link above is the fallback.
-fetch("../version.json",{cache:"no-store"}).then(r=>r.json()).then(({android:a})=>{$("apk").href="../"+a.url;$("apkVersion").textContent=a.version;$("apkSize").textContent=Math.round(a.size/1000)+" KB"}).catch(()=>{});
 // Respect the studio choice when available, otherwise use the browser locale.
 let preferred = navigator.language;
 try { preferred = localStorage.getItem("language") || preferred; } catch {}

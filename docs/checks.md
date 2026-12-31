@@ -19,6 +19,6 @@ Not covered here: a physical Android phone, iPhone, or a call between two networ
 ## Repeat before a release
 
 1. Make a short solo recording. Stop, leave, save and replay it. Inspect the file with `ffprobe -v error -show_entries stream=codec_type:format=duration sample.webm`.
-2. On an Android phone with the previous version and one recording, tap Update now. Check that the recording is still there.
+2. On an Android phone, install from the download page in Chrome, make a recording, then tap Update now after the next release. Check that the recording is still there.
 3. On an iPhone Home Screen install, open the app after publishing and tap Update now.
 4. Join from a second network. Test side-by-side capture, muting, long exports, Downloads on Android and Files on iPhone.

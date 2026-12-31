@@ -1,6 +1,6 @@
 "use strict";
 // Finds new versions, offers them on the home screen and installs them on one tap.
-// Web and Home Screen installs use the service worker, Android uses the Native bridge.
+// Works the same in a browser and in a copy installed on Android, iPhone or a computer.
 const HOUR = 3600000;
 let worker, // the new version, downloaded and waiting
   offer, // { version, notes, apply }
@@ -14,8 +14,7 @@ const memory = {
 const inUse = () => !!rec || exporting || !$("room").hidden || !$("setup").hidden;
 const short = (v) => String(v).replace(/^(\d+\.\d+)\.0$/, "$1");
 async function latest() {
-  const base = window.Native ? APP.site : "./";
-  const r = await fetch(base + "version.json", { cache: "no-store" });
+  const r = await fetch("version.json", { cache: "no-store" });
   if (!r.ok) throw Error("HTTP " + r.status);
   return r.json();
 }
@@ -31,9 +30,7 @@ function showOffer() {
   list($("updateNotes"), offer.notes);
   $("updateNow").textContent = t("अभी अपडेट करें", "Update now");
   $("updateLater").textContent = t("बाद में", "Later");
-  $("updateSafe").textContent = window.Native
-    ? t("आपकी रिकॉर्डिंग सुरक्षित रहेंगी। इंस्टॉल होने पर ऐप बंद होगा, उसे दोबारा खोलें।", "Your recordings stay. The app closes when it installs. Open it again.")
-    : t("आपकी रिकॉर्डिंग सुरक्षित रहेंगी।", "Your recordings stay.");
+  $("updateSafe").textContent = t("आपकी रिकॉर्डिंग सुरक्षित रहेंगी।", "Your recordings stay.");
   navigator.setAppBadge?.().catch(() => {});
 }
 function waiting(sw) {
@@ -58,38 +55,13 @@ function watchRegistration(reg) {
     });
   });
 }
-async function checkAndroid() {
-  const info = await latest();
-  if (!(info.android?.code > Native.versionCode())) return false;
-  offer = { version: info.android.version, notes: info.notes, apply: installAndroid };
-  showOffer();
-  return true;
-}
-function installAndroid() {
-  Native.update();
-  const timer = setInterval(() => {
-    const [state, detail] = Native.updateState().split(":");
-    if (state === "downloading") $("updateNow").textContent = t("डाउनलोड हो रहा है ", "Downloading ") + detail + "%";
-    else if (state === "installing") $("updateNow").textContent = t("इंस्टॉल हो रहा है…", "Installing…");
-    else if (state === "failed" || state === "cancelled") {
-      clearInterval(timer);
-      updating = false;
-      $("updateNow").disabled = $("updateLater").disabled = false;
-      showOffer();
-      msg(state === "cancelled"
-        ? t("अपडेट रोका गया। जब चाहें दोबारा दबाएँ।", "Update cancelled. Tap again when ready.")
-        : t("अपडेट नहीं हुआ। इंटरनेट जाँचकर दोबारा दबाएँ।", "Update failed. Check your connection and tap again."));
-    }
-  }, 300);
-}
 let checked = 0;
 async function check(asked = false) {
   if (!asked && Date.now() - checked < HOUR) return;
   checked = Date.now();
   try {
     let found = !!offer;
-    if (window.Native?.versionCode) found = await checkAndroid();
-    else if (registration) {
+    if (registration) {
       await registration.update();
       found = !!(registration.waiting || registration.installing);
     }
@@ -143,7 +115,7 @@ async function whatsNew() {
     $("whatsNew").showModal();
   } catch {}
 }
-if ("serviceWorker" in navigator && window.isSecureContext && !window.Native) {
+if ("serviceWorker" in navigator && window.isSecureContext) {
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (!updating && !worker) return; // the first visit
     // Another tab may have pressed Update. Never reload over a call or an export.
@@ -154,7 +126,7 @@ if ("serviceWorker" in navigator && window.isSecureContext && !window.Native) {
     .register("./sw.js", { updateViaCache: "none" })
     .then((reg) => { watchRegistration(reg); checked = Date.now(); })
     .catch(() => {});
-} else if (window.Native?.versionCode) check();
+}
 document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
 window.addEventListener("online", () => check());
 setInterval(check, HOUR);

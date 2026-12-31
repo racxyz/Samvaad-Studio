@@ -20,12 +20,10 @@ test('runtime scripts parse', () => {
   }
 });
 
-test('every page file is cached, bundled for Android and present', () => {
+test('every page file is cached and present', () => {
   const assets = [...read('sw.js').match(/const assets = \[([^\]]+)\]/)[1].matchAll(/"([^"]+)"/g)].map(m => m[1]);
-  const build = read('android/build.sh');
   for (const path of assets) {
     assert.ok(fs.existsSync(path), path);
-    if (path !== './') assert.ok(build.includes(path), path + ' missing from android/build.sh');
   }
   for (const [,src] of read('index.html').matchAll(/<(?:script|link)[^>]* (?:src|href)="([^"]+)"/g)) {
     assert.ok(assets.includes(src), src);
@@ -36,7 +34,6 @@ test('all files name the same version', () => {
   const info = JSON.parse(read('version.json'));
   assert.equal(vm.runInNewContext(read('version.js') + ';APP.version'), info.version);
   assert.equal(read('sw.js').match(/const version = "([^"]+)"/)[1], info.version);
-  assert.equal(read('android/version.properties').match(/name=(.+)/)[1], info.version.replace(/\.0$/, ''));
   for (const language of ['hi','en']) assert.ok(info.notes[language].length, language);
   assert.ok(!JSON.stringify(info.notes).includes('Write what changed here'));
 });
@@ -88,16 +85,13 @@ test('cleaning old caches leaves other sites on the origin alone', async () => {
   assert.deepEqual((await w.stores.get('samvaad-v6').keys()).map(r => r.url), ['https://x.test/Rajan-Chaudhary/app.js']);
 });
 
-test('manifest and Android download match this release', () => {
+test('the manifest is complete and the last APK is unchanged', () => {
   const manifest = JSON.parse(read('app.webmanifest'));
-  assert.equal(manifest.start_url,'./');
-  for (const icon of manifest.icons) assert.ok(fs.existsSync(icon.src));
-  const apk = read('download/index.html').match(/href="([^"]+\.apk)"/)[1];
-  const bytes = fs.readFileSync('download/' + apk);
-  assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),
-    read('download/SHA256SUMS').trim().split(/\s+/)[0]);
-  const {android} = JSON.parse(read('version.json'));
-  assert.equal(android.url, 'download/' + apk);
-  assert.equal(android.size, bytes.length);
-  assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), android.sha256);
+  assert.equal(manifest.start_url, './');
+  for (const image of [...manifest.icons, ...manifest.screenshots]) {
+    const png = fs.readFileSync(image.src);
+    assert.equal(image.sizes, png.readUInt32BE(16) + 'x' + png.readUInt32BE(20), image.src);
+  }
+  const [sum, apk] = read('download/SHA256SUMS').trim().split(/\s+/);
+  assert.equal(crypto.createHash('sha256').update(fs.readFileSync('download/' + apk)).digest('hex'), sum);
 });

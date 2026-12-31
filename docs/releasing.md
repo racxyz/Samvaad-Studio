@@ -7,22 +7,13 @@
 3. बदलाव `master` पर भेजें।
 4. GitHub पर Actions → Publish → Run workflow दबाएँ।
 
-वेब और iPhone यूज़र को अगली बार ऐप खोलने पर अपडेट दिखेगा। Android 0.5 या नए वर्ज़न वालों को भी ऐप के अंदर ही दिखेगा।
+Android, iPhone और कंप्यूटर, सभी यूज़र को अगली बार ऐप खोलने पर अपडेट दिखेगा।
 
-## पहली बार: Android की signing key
+## Android
 
-Android वही अपडेट स्वीकार करता है जो पहले वाले ऐप की key से साइन हो। Settings → Secrets and variables → Actions में ये चार secrets जोड़ें।
+Android यूज़र ऐप को Chrome से इंस्टॉल करते हैं, इसलिए उन्हें भी यही अपडेट मिलता है। कोई key या APK नहीं चाहिए।
 
-| Secret | मान |
-| --- | --- |
-| `ANDROID_KEYSTORE_BASE64` | `base64 -w0 your.jks` का परिणाम (macOS पर `base64 -i your.jks`) |
-| `ANDROID_KEYSTORE_PASSWORD` | keystore का पासवर्ड |
-| `ANDROID_KEY_ALIAS` | key का नाम |
-| `ANDROID_KEY_PASSWORD` | key का पासवर्ड |
-
-Key की एक सुरक्षित कॉपी अलग रखें। Key या पासवर्ड कभी repo, issue या चैट में न डालें। गलत key होने पर Publish रुक जाता है। Key न हो तो Publish में Android वाला बॉक्स बंद करके सिर्फ़ वेब वर्ज़न निकालें।
-
-If the 0.4 key is lost, no APK can update installed copies. Users would have to export their recordings, uninstall and install again.
+APK 0.4 की signing key खो चुकी है, इसलिए उसे अपडेट नहीं किया जा सकता। उसके यूज़र को यह लिंक भेजें: https://racxyz.github.io/Samvaad-Studio/download/#move
 
 ## पुराना पता / The old address
 

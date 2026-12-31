@@ -2,7 +2,7 @@
 
 **Record a solo story or host a video interview with up to four people, including the host.** Open a browser, choose a language and invite guests with a room code. No Samvaad account or installation is required for the web app.
 
-[Open Studio](https://racxyz.github.io/Samvaad-Studio/) · [Android beta & iPhone setup](https://racxyz.github.io/Samvaad-Studio/download/) · [Quick start / हिंदी सहायता](https://racxyz.github.io/Samvaad-Studio/guide.html) · [Report a bug](https://github.com/racxyz/Samvaad-Studio/issues)
+[Open Studio](https://racxyz.github.io/Samvaad-Studio/) · [Install on Android & iPhone](https://racxyz.github.io/Samvaad-Studio/download/) · [Quick start / हिंदी सहायता](https://racxyz.github.io/Samvaad-Studio/guide.html) · [Report a bug](https://github.com/racxyz/Samvaad-Studio/issues)
 
 <p>
   <img src="docs/home.png" width="560" alt="Home screen with New interview, Join with code, Record solo and saved recordings">
@@ -25,9 +25,9 @@
 | --- | --- |
 | Desktop or mobile browser | Use the [web app](https://racxyz.github.io/Samvaad-Studio/). Camera, microphone, recording formats and resolution depend on the device and browser. |
 | iPhone | Open the web app in Safari. Use Share → Add to Home Screen if desired. |
-| Android | Use the web app or the existing [0.4 beta APK](download/Samvaad-Studio-0.4.apk). Compare the file to [SHA256SUMS](download/SHA256SUMS) before installation. |
+| Android | Open the [download page](https://racxyz.github.io/Samvaad-Studio/download/) in Chrome and tap Install on Android. |
 
-From version 0.5 the Android app checks this site for a newer APK and installs it from the Update now button. Version 0.4 and older cannot check, so those users install 0.5 once from the download page, over the old app. The wrapper source is in [android](android). The signing key is not in this repository.
+The Android APK ended with version 0.4 because its signing key is lost, so no newer APK can update it. Its users can [move to the installed web app](https://racxyz.github.io/Samvaad-Studio/download/#move). The old files stay in the download folder with their [SHA256SUMS](download/SHA256SUMS).
 
 ## Languages
 
@@ -64,6 +64,6 @@ Near-term priorities include expanding translation coverage, testing calls acros
 
 ## License
 
-The original web application code, documentation text and tests are available under the [MIT License](LICENSE). Keep its copyright and permission notice when redistributing. Third-party code retains its own terms. See [NOTICE.txt](NOTICE.txt) for PeerJS, Lucide and Mediabunny. The MIT grant does not cover the packaged APK as a whole, branding, icons, screenshots or user recordings.
+The original web application code, documentation text and tests are available under the [MIT License](LICENSE). Keep its copyright and permission notice when redistributing. Third-party code retains its own terms. See [NOTICE.txt](NOTICE.txt) for PeerJS, Lucide and Mediabunny. The MIT grant does not cover the packaged APKs as a whole, branding, icons, screenshots or user recordings.
 
 Maintained by [Rajan Chaudhary](https://github.com/racxyz), journalist and author.

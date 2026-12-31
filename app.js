@@ -126,6 +126,19 @@ function home() {
 }
 $("start").onclick = () => setup("host");
 $("solo").onclick = () => setup("solo");
+// Chrome offers to install the app. Elsewhere the link opens the download page.
+let installer = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  installer = e;
+});
+window.addEventListener("appinstalled", () => ($("getapp").hidden = true));
+$("getapp").onclick = (e) => {
+  if (!installer) return;
+  e.preventDefault();
+  installer.prompt();
+  installer = null; // it can be used only once
+};
 // Accepts a code or a pasted invitation link.
 const readCode = (text) =>
   (text.match(/#join=([\w-]+)/)?.[1] || text).toUpperCase().replace(/[\s-]/g, "");

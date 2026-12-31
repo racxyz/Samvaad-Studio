@@ -17,7 +17,4 @@ info.version = next;
 info.date = new Date().toISOString().slice(0, 10);
 info.notes = { hi: ["यहाँ लिखें कि क्या बदला"], en: ["Write what changed here"] };
 fs.writeFileSync("version.json", JSON.stringify(info, null, 2) + "\n");
-const props = fs.readFileSync("android/version.properties", "utf8");
-const code = Number(props.match(/code=(\d+)/)[1]) + 1;
-fs.writeFileSync("android/version.properties", `name=${next.replace(/\.0$/, "")}\ncode=${code}\n`);
-console.log(`Ready for ${next}, Android code ${code}. Now edit the notes in version.json.`);
+console.log(`Ready for ${next}. Now edit the notes in version.json.`);

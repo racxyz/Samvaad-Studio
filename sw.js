@@ -1,5 +1,5 @@
 // A change to this file is what tells installed copies that a new version exists.
-const version = "0.5.0";
+const version = "0.5.1";
 const cache = "samvaad-app-" + version;
 const assets = [
   "./",
