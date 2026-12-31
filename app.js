@@ -32,7 +32,8 @@ let lang = localStorage.getItem("language"),
   tick,
   urls = [],
   lock,
-  camVersion = 0;
+  camVersion = 0,
+  lastClip = null;
 let calls = new Map(),
   links = new Map(),
   people = new Map(),
@@ -50,30 +51,49 @@ function msg(s) {
 function screen(id) {
   document.querySelectorAll("section").forEach((n) => (n.hidden = n.id !== id));
   $("lang").hidden = !["home", "languages"].includes(id);
+  document.body.classList.toggle("athome", id === "home");
+  document.body.classList.toggle("inroom", id === "room");
   window.scrollTo(0, 0);
 }
-document.querySelectorAll("[data-icon]").forEach((b) => {
-  paint(b, b.dataset.icon);
-  b.ariaLabel = b.dataset.icon;
-});
+if (window.Native) document.documentElement.classList.add("native");
+document.querySelectorAll("[data-icon]").forEach((b) => paint(b, b.dataset.icon));
+const saved = {
+  get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+};
+$("nickname").value = saved.get("name") || "";
+if ([...$("quality").options].some((o) => o.value === saved.get("quality")))
+  $("quality").value = saved.get("quality");
+function label(id, hi, en) {
+  $(id).ariaLabel = $(id).title = t(hi, en);
+}
 for (const wave of document.querySelectorAll(".wave"))
-  for (let i = 0; i < 64; i++) {
+  for (let i = 0; i < 34; i++) {
     let b = el("b", wave);
-    b.style.height =
-      6 +
-      Math.pow(Math.sin(i * 0.16), 2) * Math.abs(Math.cos(i * 0.77)) * 76 +
-      "%";
-    if (i >= 29 && i < 34) b.style.background = "#ff744f";
+    b.style.height = 10 + Math.pow(Math.sin(i * 0.19 + 0.3), 2) * (0.35 + 0.65 * Math.abs(Math.cos(i * 1.7))) * 90 + "%";
+    b.style.animationDelay = -((i * 7) % 26) / 10 + "s";
   }
 for (let [key, a] of Object.entries(locales)) {
   const b = el("button", $("choices"), a.split("|")[0]);
-  b.lang = key;
+  b.lang = b.dataset.key = key;
+  try {
+    const name = new Intl.DisplayNames(["en"], { type: "language" }).of(key);
+    if (name && name !== key && name !== b.textContent) el("small", b, name).lang = "en";
+  } catch {}
   b.onclick = () => {
-    localStorage.setItem("language", (lang = key));
+    const first = !locales[lang];
+    saved.set("language", (lang = key));
     home();
+    // A guest who opened an invitation link had to choose a language first.
+    if (first && $("code").value) $("joinForm").requestSubmit();
   };
 }
-$("lang").onclick = () => screen("languages");
+$("lang").onclick = () => {
+  for (const b of $("choices").children)
+    if (b.dataset.key === lang) b.setAttribute("aria-current", "true");
+    else b.removeAttribute("aria-current");
+  screen("languages");
+};
 $("info").onclick = () => $("about").showModal();
 function home() {
   if (!locales[lang]) return screen("languages");
@@ -91,14 +111,27 @@ function home() {
   $("notesLabel").textContent = w[10];
   $("consent").textContent = w[7];
   $("join").ariaLabel = w[3];
+  $("nickname").ariaLabel = w[6];
+  $("getapp").textContent = t("ऐप इंस्टॉल करें", "Install the app");
+  label("lang", "भाषा बदलें", "Change language");
+  label("info", "ऐप की जानकारी", "About this app");
+  label("back", "वापस", "Back");
+  label("flip", "कैमरा बदलें", "Switch camera");
+  label("quality", "रिकॉर्डिंग की क्वालिटी", "Recording quality");
+  label("level", "माइक का स्तर", "Microphone level");
+  label("source", "क्या रिकॉर्ड करना है", "What to record");
   screen("home");
+  if (typeof homeOpened === "function") homeOpened();
   files();
 }
 $("start").onclick = () => setup("host");
 $("solo").onclick = () => setup("solo");
+// Accepts a code or a pasted invitation link.
+const readCode = (text) =>
+  (text.match(/#join=([\w-]+)/)?.[1] || text).toUpperCase().replace(/[\s-]/g, "");
 $("joinForm").onsubmit = (e) => {
   e.preventDefault();
-  roomCode = $("code").value.toUpperCase().replace(/[\s-]/g, "");
+  roomCode = readCode($("code").value);
   if (!/^[A-Z2-9]{12}$/.test(roomCode))
     return msg(t("12 अक्षर वाला कोड डालें", "Enter a 12-character code"));
   setup("guest");
@@ -249,7 +282,10 @@ $("back").onclick = () => {
   release();
   home();
 };
-$("quality").onchange = camera;
+$("quality").onchange = () => {
+  saved.set("quality", $("quality").value);
+  camera();
+};
 $("flip").onclick = () => {
   front = !front;
   camera();
@@ -366,13 +402,14 @@ function incoming(d) {
     people.set(id, { id, name, rec: false });
     broadcast();
   });
+  admit.ariaLabel = t("अंदर आने दें: ", "Admit ") + name;
   admit.disabled = !d.open;
   d.on("open", () => (admit.disabled = false));
   btn(row, "x", () => {
     clearTimeout(timer);
     clear();
     d.close();
-  });
+  }).ariaLabel = t("मना करें: ", "Decline ") + name;
   d.on("data", (x) => {
     if (links.get(id) === d && typeof x?.rec === "boolean") {
       people.get(id).rec = x.rec;
@@ -401,6 +438,7 @@ function roster(x) {
       before = false;
       continue;
     }
+    p.name = String(p.name || "").slice(0, 32);
     people.set(p.id, p);
     if (before && !calls.has(p.id)) {
       let c = peer.call(p.id, stream);
@@ -421,7 +459,13 @@ function network() {
       status(t("कोड या नेटवर्क जाँचें", "Check code or network") + " · " + e.type);
   });
   p.on("disconnected", () => {
-    if (gen === session) status(t("सिग्नल सेवा से संपर्क टूटा", "Signaling offline"));
+    if (gen !== session || p.destroyed) return;
+    // A running call continues. New guests need this link, so keep trying to restore it.
+    status(t("नेटवर्क टूटा, दोबारा जोड़ रहे हैं…", "Connection dropped, reconnecting…"));
+    setTimeout(() => {
+      if (gen === session && !p.destroyed && p.disconnected)
+        try { p.reconnect(); } catch {}
+    }, 3000);
   });
   p.on("connection", (d) => {
     if (gen === session) incoming(d);
@@ -437,15 +481,17 @@ function network() {
   p.on("open", () => {
     if (gen !== session) return;
     if (mode === "host") {
-      $("invite").disabled = false;
+      $("invite").disabled = $("share").disabled = false;
+      if (people.size) return status(t("कनेक्टेड", "Connected"));
       status(
         t(
-          "कोड कॉपी करके मेहमान को भेजें। जुड़ने के लिए ✓ दबाएँ।",
-          "Copy the code and send it. Tap ✓ to admit guests.",
+          "मेहमान को लिंक या कोड भेजें। वे आएँ तो ✓ दबाएँ।",
+          "Send your guest the link or code. Tap ✓ to let them in.",
         ),
       );
       return;
     }
+    if (hostLink?.open) return;
     const d = (hostLink = p.connect("ss-" + roomCode, {
       metadata: { name: mine.name },
       reliable: true,
@@ -479,11 +525,13 @@ $("go").onclick = () => {
   if(logoBusy)return msg(t("लोगो लोड हो रहा है","Loading logo"));
   const name = $("nickname").value.trim();
   if (!name) return msg(w[6]);
-  if (mode !== "solo" && !$("agree").checked) return msg(w[7]);
+  if (mode !== "solo" && !$("agree").checked) return msg(t("आगे बढ़ने के लिए सहमति पर निशान लगाएँ।", "Tick the consent box to continue."));
   clearInterval(meter);
   ac?.close().catch(() => {});
   ac = null;
   $("preview").srcObject = null;
+  saved.set("name", name);
+  lastClip = null;
   session++;
   screen("room");$("sound").textContent="";
   if(mode==="host")armBell();
@@ -497,11 +545,15 @@ $("go").onclick = () => {
   };
   tile(mine.id, name, stream);
   $("invite").hidden = mode === "solo";
-  $("invite").disabled = mode === "host";
+  $("share").hidden = mode !== "host";
+  paint($("share"), "share-2", t("लिंक भेजें", "Send link"));
+  paint($("mark"), "bookmark", t("निशान", "Mark"));
+  paint($("leave"), "phone-off", mode === "solo" ? t("बंद करें", "Close") : t("छोड़ें", "Leave"));
+  $("invite").disabled = $("share").disabled = mode === "host";
   if (mode !== "solo")
     paint($("invite"), "copy", roomCode.match(/..../g).join("-"));
   $("cam").hidden = !stream.getVideoTracks().length;
-  for (let i of ["mic", "cam"]) $(i).classList.remove("on");
+  showToggles();
   $("clock").textContent = "00:00";
   $("notes").value = "";
   $("mark").disabled = true;
@@ -521,6 +573,9 @@ $("go").onclick = () => {
   status(t("केवल आपकी अपनी रिकॉर्डिंग", "Your track only"));
   if (mode !== "solo") network();
   else startRec();
+  keepAwake();
+};
+function keepAwake() {
   const gen = session;
   navigator.wakeLock
     ?.request("screen")
@@ -529,7 +584,11 @@ $("go").onclick = () => {
       else x.release();
     })
     .catch(() => {});
-};
+}
+// Browsers drop the wake lock whenever the page is hidden.
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && !$("room").hidden) keepAwake();
+});
 $("invite").onclick = async () => {
   try {
     if (window.Native) Native.copy(roomCode);
@@ -539,12 +598,36 @@ $("invite").onclick = async () => {
     prompt("Code", roomCode);
   }
 };
+const inviteLink = () => APP.site + "#join=" + roomCode;
+$("share").onclick = async () => {
+  const text = t("संवाद स्टूडियो पर इंटरव्यू में जुड़ें: ", "Join my interview on Samvaad Studio: ") + inviteLink();
+  try {
+    if (window.Native?.share) return Native.share(text);
+    if (navigator.share) return await navigator.share({ title: "Samvaad Studio", text });
+    await navigator.clipboard.writeText(text);
+    msg(t("लिंक कॉपी हुआ", "Link copied"));
+  } catch (e) {
+    if (e.name !== "AbortError") prompt("Link", inviteLink());
+  }
+};
+function showToggles() {
+  for (const [key, on, off, hi, en] of [
+    ["mic", "mic", "mic-off", "माइक", "Mic"],
+    ["cam", "video", "video-off", "कैमरा", "Camera"],
+  ]) {
+    const tr = key === "mic" ? stream.getAudioTracks()[0] : stream.getVideoTracks()[0];
+    const muted = !!tr && !tr.enabled;
+    paint($(key), muted ? off : on, t(hi, en));
+    $(key).classList.toggle("on", muted);
+    $(key).ariaLabel = t(hi, en) + (muted ? t(" बंद है", " is off") : t(" चालू है", " is on"));
+  }
+}
 for (const key of ["mic", "cam"])
   $(key).onclick = () => {
     let tr =
       key === "mic" ? stream.getAudioTracks()[0] : stream.getVideoTracks()[0];
     tr.enabled = !tr.enabled;
-    $(key).classList.toggle("on", !tr.enabled);
+    showToggles();
   };
 $("mark").onclick = () => {
   $("notes").value += "\n[" + $("clock").textContent + "] ";
@@ -583,6 +666,7 @@ function signal(on) {
   showRec(mine.id, on);
   try{if(mode==="host")broadcast();if(hostLink?.open)hostLink.send({rec:on})}catch{}
   $("record").classList.toggle("on", on);
+  $("clock").classList.toggle("on", on);
   paint($("record"), on ? "square" : "circle", on ? w[9] : w[8]);
   $("mark").disabled = !on;
 }
@@ -674,6 +758,12 @@ function composite() {
     },
   };
 }
+// Browsers default to about 2.5 Mbps at every size, which blurs 1080p and 4K.
+function videoRate(source) {
+  const { width = 1280, height = 720 } = source.getVideoTracks()[0].getSettings();
+  const pixels = width * height;
+  return pixels > 4e6 ? 16e6 : pixels > 1.5e6 ? 6e6 : 3.5e6;
+}
 async function startRec() {
   let mix;
   if (rec) return;
@@ -739,7 +829,7 @@ async function startRec() {
           clip.duration=Math.round((ending||performance.now())-started);
           clip.notes=$("notes").value;
           clip.complete=!!(stopping&&!failed&&clip.parts&&clip.bytes);
-          if(clip.parts)await put(clip);
+          if(clip.parts){await put(clip);lastClip=clip}
           if(!clip.complete)throw Error();
           $("sound").textContent=t("रिकॉर्डिंग सुरक्षित है। डाउनलोड से पहले चलाकर देखें।","Recording stored. Preview before exporting.");
         }catch{
@@ -754,7 +844,7 @@ async function startRec() {
     for(const mimeType of [...choices,""]){
       if(mimeType&&!MediaRecorder.isTypeSupported(mimeType))continue;
       try{
-        r=new MediaRecorder(source,{...(mimeType?{mimeType}:{}),audioBitsPerSecond:128000});
+        r=new MediaRecorder(source,{...(mimeType?{mimeType}:{}),audioBitsPerSecond:128000,...(video?{videoBitsPerSecond:videoRate(source)}:{})});
         clip.mime=r.mimeType||mimeType;
         connectRecorder();
         started=performance.now();
@@ -764,6 +854,7 @@ async function startRec() {
     }
     if(!r)throw Error("No compatible format");
     rec=r;
+    navigator.storage?.persist?.().catch(()=>{});
     $("clock").textContent="00:00";
     tick=setInterval(()=>$("clock").textContent=fmt(performance.now()-started),500);
     let lastSound=performance.now();
@@ -795,8 +886,13 @@ async function stopRec(){
 $("record").onclick = () => (rec ? stopRec() : startRec());
 async function leave() {
   if($("leave").disabled)return;
+  if((rec||people.size)&&!confirm(rec?t("रिकॉर्डिंग रोककर बाहर जाएँ?","Stop recording and leave?"):t("इंटरव्यू छोड़ें?","Leave the interview?")))return;
   $("leave").disabled = true;
   await stopRec();
+  // Notes typed after the recording stopped belong to it too.
+  if(lastClip&&lastClip.notes!==$("notes").value)
+    await put({...lastClip,notes:$("notes").value}).catch(()=>{});
+  lastClip=null;
   session++;
   lock?.release();
   lock = null;
@@ -814,6 +910,17 @@ async function leave() {
   home();
 }
 $("leave").onclick = leave;
+// Android back button. False lets the app close.
+window.appBack = () => {
+  const open = document.querySelector("dialog[open]");
+  if (open) open.close();
+  else if (exporting) msg(t("एक्सपोर्ट पूरा होने दें।", "Wait for the export to finish."));
+  else if (!$("room").hidden) leave();
+  else if (!$("setup").hidden) $("back").click();
+  else if (!$("languages").hidden && locales[lang]) home();
+  else return false;
+  return true;
+};
 window.addEventListener("pagehide", () => {
   if(rec)rec.halt();
   peer?.destroy();
@@ -889,6 +996,17 @@ async function save(c,button,original=false){
   }finally{exporting=false;button.disabled=false}
 }
 window.addEventListener("beforeunload",e=>{if(exporting||rec){e.preventDefault();e.returnValue=""}});
+const when = (id) => {
+  try { return new Date(id).toLocaleString(lang, { dateStyle: "medium", timeStyle: "short" }); }
+  catch { return new Date(id).toLocaleString(); }
+};
+const size = (n) => (n >= 1e9 ? (n / 1e9).toFixed(1) + " GB" : Math.max(0.1, n / 1e6).toFixed(n < 1e7 ? 1 : 0) + " MB");
+async function showSpace() {
+  try {
+    const { quota, usage } = await navigator.storage.estimate();
+    $("space").textContent = t("इस डिवाइस पर लगभग ", "About ") + size(quota - usage) + t(" जगह उपलब्ध है", " available on this device");
+  } catch { $("space").textContent = ""; }
+}
 async function files() {
   urls.forEach((u) => URL.revokeObjectURL(u));
   urls = [];
@@ -897,6 +1015,9 @@ async function files() {
   try {
     const all = await work("clips", (s) => s.getAll());
     $("count").textContent = all.length;
+    if (!all.length)
+      el("p", list, t("अभी कोई रिकॉर्डिंग नहीं है। आवाज़ जाँचने के लिए पहले अकेले छोटी रिकॉर्डिंग करें।", "No recordings yet. Try a short solo recording to check your sound.")).className = "empty";
+    showSpace();
     for (const c of all.reverse()) {
       const f = el("article", list);
       f.className = "card";
@@ -904,13 +1025,12 @@ async function files() {
       el(
         "p",
         f,
-        new Date(c.id).toLocaleString() +
+        when(c.id) +
           " · " +
           fmt(c.duration) +
-          " · " +
-          c.mime.split(";")[0],
+          (c.bytes ? " · " + size(c.bytes) : ""),
       );
-      if(c.complete===false)el("p",f,t("⚠ अधूरी रिकॉर्डिंग","⚠ Incomplete recording"));
+      if(c.complete===false)el("p",f,t("अधूरी रिकॉर्डिंग","Incomplete recording")).className="warn";
       let bar = el("div", f);
       bar.className = "line";
       const note=el("p",f);note.className="exportNote";note.setAttribute("role","status");
@@ -934,14 +1054,21 @@ async function files() {
           note.textContent=t("चलाने के लिए वीडियो पर टैप करें।","Tap the video to play.");
         }finally{play.disabled=false}
       });
+      play.ariaLabel = t("चलाएँ", "Play");
       const b = btn(bar, "download", () => save(c, b), w[11]);
+      btn(bar, "pencil", async () => {
+        const name = prompt(t("रिकॉर्डिंग का नाम", "Recording name"), c.name)?.trim().slice(0, 80);
+        if (!name) return;
+        await put({ ...c, name });
+        files();
+      }).ariaLabel = t("नाम बदलें", "Rename");
       btn(bar, "trash-2", async () => {
         if(exporting)return;
         if (!confirm(t("रिकॉर्डिंग मिटाएँ?", "Delete recording?"))) return;
         await work("parts", (s) => s.delete(range(c.id)));
         await work("clips", (s) => s.delete(c.id));
         files();
-      });
+      }).ariaLabel = t("मिटाएँ", "Delete");
       if (c.notes) el("pre", f, c.notes);
     }
   } catch {
@@ -949,9 +1076,19 @@ async function files() {
   }
 }
 home();
-if (
-  "serviceWorker" in navigator &&
-  location.protocol === "https:" &&
-  !window.Native
-)
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
+// Invitation links look like #join=ABCD… The code stays in the browser: # parts are never sent to a server.
+function openInvite() {
+  if (!/^#join=/.test(location.hash)) return;
+  const code = readCode(location.hash);
+  history.replaceState(null, "", location.pathname);
+  if (!$("room").hidden || !$("setup").hidden) return;
+  $("code").value = code.match(/.{1,4}/g)?.join("-") || "";
+  if (locales[lang]) $("joinForm").requestSubmit();
+}
+window.addEventListener("hashchange", openInvite);
+openInvite();
+{
+  const go = new URLSearchParams(location.search).get("go");
+  if (go) history.replaceState(null, "", location.pathname);
+  if (locales[lang] && ["host", "solo"].includes(go)) setup(go);
+}

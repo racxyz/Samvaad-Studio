@@ -1,26 +1,128 @@
-<!doctype html><html lang=hi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Samvaad Studio · Browser interview recorder</title><meta name="description" content="Record solo stories or interview up to four people including the host. Choose from 23 language menus and save recordings on your device."><link rel="icon" href="icon.png"><meta name=theme-color content="#f6f6ef"><link rel=manifest href="app.webmanifest"><link rel=apple-touch-icon href="icon.png"><link rel=stylesheet href="style.css">
-<style>.getapp{display:block;text-align:center;color:#103938;background:#deeee6;padding:10px;border-radius:14px;font-size:14px;font-weight:650;text-decoration:none;margin:-10px 0 16px}@media(display-mode:standalone){.getapp{display:none}}</style><body><main>
-<header><div class=brand><img src="icon.png" width=43 height=43 alt=""><div>Samvaad<small>S T U D I O</small></div></div><button id=lang data-icon=languages></button><button id=info data-icon=info></button></header>
-<section id=languages hidden><a class="getapp" href="./download/">ऐप डाउनलोड करें · Get the app ↗</a><div class=wave></div><h1>अपनी भाषा चुनें</h1><p>Choose your language</p><div id=choices></div></section>
-<section id=home hidden><a class="getapp" href="./download/">ऐप डाउनलोड करें · Get the app ↗</a>
-<div class=hero><div class=wave></div><div class=eyebrow>● &nbsp; SAMVAAD &nbsp; / &nbsp; 01</div><h1 id=title></h1><button id=start data-icon=video></button></div>
-<div class=card><h2 id=joinTitle></h2><form id=joinForm><input id=code maxlength=16 required placeholder="XXXX-XXXX-XXXX" autocapitalize=characters autocomplete=off><button class=dark data-icon=arrow-right id=join></button></form></div>
-<button id=solo class=card data-icon=mic></button>
-<div class=line><h2 id=listTitle></h2><span id=count></span></div><div id=files></div>
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Samvaad Studio · Browser interview recorder</title>
+<meta name="description" content="Record solo stories or interview up to four people including the host. Choose from 23 language menus and save recordings on your device.">
+<meta property="og:title" content="Samvaad Studio">
+<meta property="og:description" content="Record video interviews with up to four people. Free, in your browser.">
+<meta property="og:image" content="https://racxyz.github.io/Samvaad-Studio/icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e6f0eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a2423" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icon-maskable.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><img src="icon-192.png" width="44" height="44" alt=""><span>Samvaad Studio</span></div>
+  <button id="lang" class="quiet" data-icon="languages"></button>
+  <button id="info" class="quiet" data-icon="info"></button>
+</header>
+
+<section id="languages" hidden>
+  <h1>अपनी भाषा चुनें</h1>
+  <p>Choose your language</p>
+  <div id="choices"></div>
 </section>
-<section id=setup hidden><button id=back data-icon=arrow-left></button><h2 id=pre></h2><div class=frame><video muted playsinline autoplay id=preview></video><img id=previewLogo class=badge hidden alt=""><span id=res></span></div><meter id=level min=0 max=1 value=0></meter>
-<input id=nickname maxlength=32 autocomplete=off><div class=line><select id=quality><option value=1080>Full HD · 1080p</option><option value=720>HD · 720p</option><option value=2160>4K · 2160p</option><option value=0>Audio</option></select><button id=flip data-icon=switch-camera></button></div>
-<div id=branding><div class=brandrow><label for=logoFile id=brandChoose></label><input hidden type=file id=logoFile accept="image/png,image/jpeg,image/webp"><button id=removeLogo hidden></button></div><small id=brandHint></small></div>
-<p id=privacy></p><label><input type=checkbox id=agree><span id=consent></span></label><button id=go class=dark data-icon=arrow-right></button></section>
-<section id=room hidden><div class=line><button id=invite data-icon=copy></button><span id=clock>00:00</span></div><p id=status></p><div id=waiting aria-live=polite></div><div class=stage><div id=tiles></div><img class=badge id=roomLogo hidden alt=""></div>
-<div class=controls><button id=mic data-icon=mic></button><button id=cam data-icon=video></button><button id=mark data-icon=bookmark></button><button id=leave data-icon=phone-off></button></div>
-<select id=source><option></option><option></option></select><button id=record data-icon=circle></button>
-<p id=sound></p><details><summary id=notesLabel></summary><textarea id=notes rows=5></textarea></details>
+
+<section id="home" hidden>
+  <div id="update" role="status" hidden>
+    <div>
+      <h2 id="updateTitle"></h2>
+      <ul id="updateNotes"></ul>
+      <p id="updateSafe"></p>
+    </div>
+    <div class="updateActions"><button id="updateNow" class="dark"></button><button id="updateLater" class="quiet"></button></div>
+  </div>
+  <div class="desk">
+    <div class="talk">
+      <div class="bubble host">
+        <h1 id="title"></h1>
+        <div class="wave" aria-hidden="true"></div>
+        <button id="start" class="dark"></button>
+      </div>
+      <div class="bubble guest">
+        <h2 id="joinTitle"></h2>
+        <form id="joinForm">
+          <input id="code" required placeholder="XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-labelledby="joinTitle">
+          <button class="dark" id="join" data-icon="arrow-right"></button>
+        </form>
+      </div>
+      <button id="solo" class="bubble alone"></button>
+    </div>
+    <div class="library">
+      <div class="line"><h2 id="listTitle"></h2><span id="count"></span></div>
+      <p id="space"></p>
+      <div id="files"></div>
+      <a id="getapp" href="./download/"></a>
+    </div>
+  </div>
 </section>
-<footer>Samvaad Studio &nbsp;·&nbsp; β 0.4<br><a href="./guide.html" target="_blank" rel="noopener" style="color:inherit">Help · सहायता</a> &nbsp;·&nbsp; <a style="color:inherit" href="https://github.com/racxyz/Samvaad-Studio" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
-</main><dialog id=about lang="en" dir="ltr" translate="no" aria-labelledby="aboutTitle"><h2 id="aboutTitle">Samvaad Studio</h2>
-<div class="developer" lang="en" dir="ltr" translate="no">
-<small>Developer</small><strong>Rajan Chaudhary</strong>
-<small>Contact</small><span>rajanchaudhary371@gmail.com</span>
-</div><p>PeerJS Cloud · Google STUN · P2P<br>4 participants maximum · No TURN<br>Local storage · No cloud backup</p><form method=dialog><button class=dark>OK</button></form></dialog>
-<div id=toast hidden role=status></div><script src="peer.js"></script><script src="icons.js"></script><script src="words.js"></script><script src="media.js"></script><script src="app.js"></script></body></html>
+
+<section id="setup" hidden>
+  <div class="setupHead"><button id="back" class="quiet" data-icon="arrow-left"></button><h1 id="pre"></h1></div>
+  <div class="setupGrid">
+    <div>
+      <div class="frame"><video muted playsinline autoplay id="preview"></video><img id="previewLogo" class="badge" hidden alt=""><span id="res"></span></div>
+      <meter id="level" min="0" max="1" value="0"></meter>
+      <div class="line"><select id="quality"><option value="1080">Full HD · 1080p</option><option value="720">HD · 720p</option><option value="2160">4K · 2160p</option><option value="0">Audio</option></select><button id="flip" data-icon="switch-camera"></button></div>
+    </div>
+    <div class="setupForm">
+      <input id="nickname" maxlength="32" autocomplete="name">
+      <div id="branding"><div class="brandrow"><label for="logoFile" id="brandChoose"></label><input hidden type="file" id="logoFile" accept="image/png,image/jpeg,image/webp"><button id="removeLogo" hidden></button></div><small id="brandHint"></small></div>
+      <p id="privacy"></p>
+      <label><input type="checkbox" id="agree"><span id="consent"></span></label>
+      <button id="go" class="accent"></button>
+    </div>
+  </div>
+</section>
+
+<section id="room" hidden>
+  <div class="live">
+  <div class="roomTop">
+    <span id="clock">00:00</span>
+    <p id="status" role="status"></p>
+    <button id="invite"></button><button id="share"></button>
+  </div>
+  <div id="waiting" aria-live="polite"></div>
+  <div class="stage"><div id="tiles"></div><img class="badge" id="roomLogo" hidden alt=""></div>
+  <div class="dock">
+    <p id="sound" role="status"></p>
+    <div class="controls">
+      <button id="mic"></button><button id="cam"></button>
+      <button id="record"></button>
+      <button id="mark"></button><button id="leave"></button>
+    </div>
+  </div>
+  </div>
+  <div class="roomExtra">
+    <select id="source"><option></option><option></option></select>
+    <details><summary id="notesLabel"></summary><textarea id="notes" rows="5" aria-labelledby="notesLabel"></textarea></details>
+  </div>
+</section>
+
+<footer><a href="./guide.html" target="_blank" rel="noopener">Help / सहायता</a><a href="https://github.com/racxyz/Samvaad-Studio" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
+</main>
+
+<dialog id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle">Samvaad Studio</h2>
+  <p id="appVersion"></p>
+  <button id="checkUpdate"></button>
+  <div class="developer" lang="en" dir="ltr" translate="no"><small>Developer</small><strong>Rajan Chaudhary</strong><small>Contact</small><span>rajanchaudhary371@gmail.com</span></div>
+  <p lang="en" dir="ltr">Up to 4 people in a call. Calls connect directly with help from PeerJS Cloud and Google STUN. Recordings stay on this device with no cloud backup.</p>
+  <form method="dialog"><button class="dark">OK</button></form>
+</dialog>
+<dialog id="whatsNew" aria-labelledby="newTitle">
+  <h2 id="newTitle"></h2>
+  <ul id="newNotes"></ul>
+  <form method="dialog"><button class="dark" id="newClose"></button></form>
+</dialog>
+<div id="toast" hidden role="status"></div>
+<script src="version.js"></script><script src="peer.js"></script><script src="icons.js"></script><script src="words.js"></script><script src="media.js"></script><script src="app.js"></script><script src="updates.js"></script>
+</body>
+</html>

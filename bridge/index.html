@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Samvaad Studio</title>
+<link rel="canonical" href="https://racxyz.github.io/Samvaad-Studio/">
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100dvh;display:grid;place-content:center;gap:14px;padding:24px;font:17px/1.55 system-ui,sans-serif;background:#e6f0eb;color:#0d3130}
+h1{font-size:30px;line-height:1.25;margin:0}p{margin:0;max-width:34em}
+a{justify-self:start;margin-top:8px;padding:14px 22px;border-radius:12px;background:#ff7450;color:#0d3130;font-weight:700;text-decoration:none}
+@media(prefers-color-scheme:dark){body{background:#0a2423;color:#e8f4ef}}
+</style>
+</head>
+<body>
+<h1>संवाद स्टूडियो का पता बदल गया है</h1>
+<p>आपकी रिकॉर्डिंग सुरक्षित हैं और नए पते पर दिखेंगी। नया पता खोलकर ऐप को होम स्क्रीन पर दोबारा जोड़ें और पुराना आइकन हटा दें।</p>
+<p lang="en">Samvaad Studio has a new address. Your recordings are there too. Open it, add it to your Home Screen again and remove the old icon.</p>
+<a href="/Samvaad-Studio/">नया पता खोलें / Open</a>
+<script>
+// In a browser tab go straight there. In an installed app, show the note first.
+if (!matchMedia("(display-mode: standalone)").matches && !navigator.standalone)
+  location.replace("/Samvaad-Studio/" + location.search + location.hash);
+</script>
+</body>
+</html>
